@@ -1,4 +1,4 @@
-MPAudioCue — browser version
-Upload EVERYTHING in this folder (index.html, renderer, shared, web, .nojekyll) to the top level of a GitHub repository,
-then turn on GitHub Pages (Settings → Pages → Deploy from a branch → main / root).
-Open the site in Chrome or Edge.
+MPAudioCue 0.5 — browser version
+Upload EVERYTHING in this folder (index.html, redirect.html, renderer, shared, web, vendor, .nojekyll, LIBRARY-SETUP.md)
+to the top level of your GitHub repository (replace the old files), then open the site in Chrome or Edge.
+Song library connections (Local, OneDrive, Google Drive): see LIBRARY-SETUP.md.

@@ -539,6 +539,12 @@ function bindTopBar() {
   });
   name.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); name.blur(); } });
 
+  // ⚙ Settings drop-down closes when you click elsewhere
+  document.addEventListener('pointerdown', (e) => {
+    const pop = $('#settingsPop');
+    if (pop?.open && !pop.contains(e.target)) pop.open = false;
+  });
+
   $('#remoteApply').onclick = async () => {
     await api.configureRemote({ enabled: $('#remoteEnabled').checked, port: Number($('#remotePort').value) });
     showRemoteDialog();
@@ -636,5 +642,5 @@ boot().catch((err) => {
   document.body.textContent = `MPAudioCue failed to start: ${err.message}`;
 });
 
-// Exposed for automated tests only.
+// Used by the browser version's library screen (web/libraryPanel.js) and by automated tests.
 window.__mpac = { app, decks, library, M, crossfade, stopAll, handleRemote, loadShowJson, toggleMute };
